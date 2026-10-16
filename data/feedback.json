@@ -1,0 +1,83 @@
+[
+  {
+    "id": "da943f68-05a4-4630-920b-465f044f4faf",
+    "risk_id": "RISK-192-168-57-13-443",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "feedback_type": "overestimated",
+    "comment": "vdefef",
+    "timestamp": "2026-09-17T18:55:20.549925",
+    "original_score": 80.2,
+    "suggested_score": 54
+  },
+  {
+    "id": "b17a7e05-260b-4612-8bd2-51943fe8604d",
+    "risk_id": "RISK-192-168-57-13-443",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "feedback_type": "valid",
+    "comment": "",
+    "timestamp": "2026-09-17T18:56:00.313636",
+    "original_score": 80.2,
+    "suggested_score": null
+  },
+  {
+    "id": "a78fa8e6-8e75-4c87-ba49-319b715823ca",
+    "risk_id": "RISK-192-168-57-10-445",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "feedback_type": "underestimated",
+    "comment": "poiuytresazxcv b,.pckojhgfxdcvbjnkalsouiyutfgcbnd;dc jgvcscsccscvfevk",
+    "timestamp": "2026-09-18T13:41:49.382659",
+    "original_score": 75.3,
+    "suggested_score": 90
+  },
+  {
+    "id": "03e021fb-2f53-4c63-8558-db89b5cbea83",
+    "risk_id": "RISK-192-168-57-13-None",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "analyst_role": "admin",
+    "feedback_type": "overestimated",
+    "comment": "L'abréviation « ecom » désigne le plus souvent l'ECOM Homepage, un groupe mondial spécialisé dans le négoce de matières premières agricoles, ou l'e-commerce (le commerce électronique).",
+    "timestamp": "2026-09-21T12:21:27.681599",
+    "original_score": 80.1,
+    "suggested_score": 78
+  },
+  {
+    "id": "775989ad-a299-4f23-a590-3eb5347e279e",
+    "risk_id": "RISK-192-168-57-13-None",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "analyst_role": "admin",
+    "feedback_type": "overestimated",
+    "comment": "Définition : Achat et vente de biens ou de services sur Internet.",
+    "timestamp": "2026-09-21T12:38:22.922100",
+    "original_score": 80.1,
+    "suggested_score": 70
+  },
+  {
+    "id": "b01168b1-595a-440d-80e2-2d9ff4819532",
+    "risk_id": "RISK-192-168-57-12-None",
+    "analyst_id": "392738c0-0bbe-46a1-865d-12c7b329b225",
+    "analyst_name": "killer",
+    "analyst_role": "admin",
+    "feedback_type": "underestimated",
+    "comment": "Un webhook est un outil qui permet à une application d'envoyer automatiquement des données en temps réel à une autre application dès qu'un événement précis se produit.",
+    "timestamp": "2026-09-21T12:41:15.301570",
+    "original_score": 78.1,
+    "suggested_score": 81
+  },
+  {
+    "id": "80926b0b-def5-46aa-883f-ac14dd966078",
+    "risk_id": "RISK-192-168-57-12-None",
+    "analyst_id": "66d628bb-ac95-422d-98b0-594794f83159",
+    "analyst_name": "musiala",
+    "analyst_role": "analyste",
+    "feedback_type": "overestimated",
+    "comment": "Contrairement à une API classique où votre application doit demander (ou \"interroger\") régulièrement si du nouveau contenu existe, le webhook agit comme une notification automatique",
+    "timestamp": "2026-09-21T12:43:30.061432",
+    "original_score": 78.1,
+    "suggested_score": 70
+  }
+]

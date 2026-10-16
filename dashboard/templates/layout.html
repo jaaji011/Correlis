@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Correlis{% endblock %} — RESILOCK</title>
+
+    <!-- Anti-FOUC -->
+    <script>
+    (function() {
+        try {
+            var stored = localStorage.getItem('correlis_theme') || 'auto';
+            var effective = stored === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : stored;
+            document.documentElement.setAttribute('data-bs-theme', effective);
+        } catch (e) {}
+    })();
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/themes.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <link rel="icon" type="image/png" href="D:\Correlis\dashboard\templates\images\logo.jpg">
+
+    {% block head %}{% endblock %}
+</head>
+<body data-theme="light">
+<div class="app-shell">
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <aside class="app-sidebar">
+        <div class="sidebar-brand">
+            <img src="/dashboard/templates/images/resilock.jpg" alt="Description de l'image" width="300" height="200">
+
+            <div class="brand-text">
+                <strong>RESILOCK</strong>
+                <small>Solutions Cybersécurité</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">Pilotage du risque</div>
+
+            <a href="/" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-th-large"></i> Vue d'ensemble
+            </a>
+            <a href="/audit" class="nav-item {% if active_page == 'audit' %}active{% endif %}">
+                <i class="fas fa-history"></i> Corrélations
+            </a>
+            <a href="/stats" class="nav-item {% if active_page == 'stats' %}active{% endif %}">
+                <i class="fas fa-chart-pie"></i> Statistiques
+            </a>
+
+            <div class="nav-section">Administration</div>
+
+            <a href="/profiles" class="nav-item {% if active_page == 'profiles' %}active{% endif %}">
+                <i class="fas fa-users-cog"></i> Profils
+            </a>
+            <a href="/admin/pending-users" class="nav-item {% if active_page == 'pending' %}active{% endif %}">
+                <i class="fas fa-user-clock"></i> Demandes
+            </a>
+            <a href="/admin/settings" id="nav-admin-settings" class="nav-item {% if active_page == 'settings' %}active{% endif %}" style="display:none;">
+                <i class="fas fa-cog"></i> Paramètres
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/api/health" class="nav-item">
+                <i class="fas fa-heartbeat"></i> Santé du système
+                <span class="status-dot online"></span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ═══════════ APP MAIN ═══════════ -->
+    <div class="app-main">
+
+        <header class="app-topbar">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Rechercher un risque, un actif, une identité...">
+                <kbd>⌘K</kbd>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn-help" type="button">
+                    <i class="fas fa-question-circle"></i> Centre d'aide
+                </button>
+                <button type="button" id="themeToggleBtn" class="btn-icon" title="Changer de thème">
+                    <i class="fas fa-adjust"></i>
+                </button>
+                <button type="button" class="btn-icon" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+                <a href="/logout" class="btn-icon" title="Déconnexion">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </header>
+
+        <main class="app-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer-resilock">
+            <i class="fas fa-copyright"></i> 2026 RESILOCK — Correlis · Moteur de Corrélation et de priorisation des risques
+            <span class="float-end">
+                <span class="badge bg-info me-1" id="profile-badge">
+                    <i class="fas fa-user-cog me-1"></i><span id="profile-name">—</span>
+                </span>
+                <span class="small" id="last-update">Mise à jour: --</span>
+            </span>
+        </footer>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/theme.js"></script>
+<script src="/static/js/dashboard.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    try {
+        var user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.role === 'admin') {
+            var el = document.getElementById('nav-admin-settings');
+            if (el) el.style.display = '';
+        }
+    } catch (e) {}
+});
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

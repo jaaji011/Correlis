@@ -1,0 +1,591 @@
+/* ============================================================================
+   Correlis × RESILOCK — Design System
+   Palette, typographie, composants réutilisables
+   ============================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
+
+/* ---------- Variables globales ---------- */
+:root {
+    --resilock-navy:       #062f43;
+    --resilock-navy-soft:  #0c4056;
+    --resilock-cyan:       #2aa8c1;
+    --resilock-cyan-dark:  #1688a0;
+    --resilock-cyan-soft:  #e7f7fa;
+    --resilock-bg:         #f4f7f9;
+    --resilock-surface:    #ffffff;
+    --resilock-border:     #dde7eb;
+    --resilock-text:       #102c3b;
+    --resilock-muted:      #71848e;
+    --resilock-danger:     #dc5a4a;
+    --resilock-warning:    #d79a32;
+    --resilock-success:    #288c72;
+
+    /* Override Bootstrap */
+    --bs-body-font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    --bs-body-bg:          var(--resilock-bg);
+    --bs-body-color:       var(--resilock-text);
+    --bs-border-color:     var(--resilock-border);
+}
+
+/* ---------- Base ---------- */
+html {
+    background: var(--resilock-bg);
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+    background: var(--resilock-bg);
+    color: var(--resilock-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+/* ============================================================================
+   NAVBAR
+   ============================================================================ */
+.navbar-resilock {
+    background: var(--resilock-navy) !important;
+    border-bottom: 2px solid var(--resilock-cyan);
+    box-shadow: 0 2px 12px rgba(6, 47, 67, .15);
+    min-height: 4rem;
+}
+
+.navbar-resilock .navbar-brand {
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -.02em;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.navbar-resilock .navbar-brand i {
+    color: var(--resilock-cyan);
+    font-size: 1.2rem;
+}
+
+.navbar-resilock .nav-link {
+    color: rgba(255, 255, 255, .78) !important;
+    font-size: .82rem;
+    font-weight: 500;
+    padding: .5rem .85rem !important;
+    border-radius: .5rem;
+    transition: all .15s ease;
+}
+
+.navbar-resilock .nav-link:hover {
+    color: #fff !important;
+    background: rgba(42, 168, 193, .12);
+}
+
+.navbar-resilock .nav-link.active {
+    color: #fff !important;
+    background: rgba(42, 168, 193, .18);
+}
+
+.navbar-resilock .navbar-toggler {
+    border-color: rgba(255, 255, 255, .2);
+}
+
+.navbar-resilock .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Badges navbar */
+.navbar-resilock .nav-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .65rem;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 600;
+    background: rgba(42, 168, 193, .12);
+    color: #fff;
+    border: 1px solid rgba(42, 168, 193, .25);
+}
+
+.navbar-resilock .nav-badge.success {
+    background: rgba(40, 140, 114, .15);
+    border-color: rgba(40, 140, 114, .3);
+}
+
+.navbar-resilock .nav-time {
+    color: rgba(255, 255, 255, .65);
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+.navbar-resilock .theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #fff;
+    border-radius: .5rem;
+    padding: .35rem .65rem;
+    font-size: .9rem;
+    transition: all .15s ease;
+}
+
+.navbar-resilock .theme-toggle:hover {
+    border-color: var(--resilock-cyan);
+    color: var(--resilock-cyan);
+}
+
+/* ============================================================================
+   LAYOUT
+   ============================================================================ */
+.dashboard-shell {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 1.75rem .5rem 3rem;
+}
+
+.dashboard-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-bottom: .5rem;
+    color: var(--resilock-cyan-dark);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.dashboard-eyebrow::before {
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--resilock-cyan);
+    content: "";
+}
+
+.dashboard-title {
+    margin: 0;
+    color: var(--resilock-navy);
+    font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.dashboard-subtitle {
+    margin: .45rem 0 0;
+    color: var(--resilock-muted);
+    font-size: .9rem;
+}
+
+.dashboard-live {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem .8rem;
+    border: 1px solid var(--resilock-border);
+    border-radius: .75rem;
+    background: var(--resilock-surface);
+    color: var(--resilock-muted);
+    font-size: .72rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(6, 47, 67, .04);
+}
+
+.dashboard-live::before {
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--resilock-cyan);
+    box-shadow: 0 0 0 4px rgba(42, 168, 193, .12);
+    content: "";
+}
+
+/* ============================================================================
+   CARTES
+   ============================================================================ */
+.metric-card,
+.dashboard-card {
+    height: 100%;
+    border: 1px solid var(--resilock-border);
+    border-radius: 1rem;
+    background: var(--resilock-surface);
+    box-shadow: 0 4px 20px rgba(6, 47, 67, .045);
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.15rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(6, 47, 67, .08);
+}
+
+.metric-card::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0 0 0 100%;
+    background: rgba(42, 168, 193, .05);
+    content: "";
+}
+
+.metric-icon {
+    display: grid;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-bottom: 1.1rem;
+    place-items: center;
+    border-radius: .75rem;
+    background: var(--resilock-cyan-soft);
+    color: var(--resilock-cyan-dark);
+}
+
+.metric-icon.danger  { background: #fff0ee; color: var(--resilock-danger); }
+.metric-icon.warning { background: #fff7e9; color: var(--resilock-warning); }
+
+.metric-label {
+    margin-bottom: .25rem;
+    color: var(--resilock-muted);
+    font-size: .73rem;
+    font-weight: 600;
+}
+
+.metric-value {
+    margin: 0;
+    color: var(--resilock-navy);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.metric-value.danger  { color: var(--resilock-danger); }
+.metric-value.warning { color: var(--resilock-warning); }
+
+.dashboard-card {
+    overflow: hidden;
+}
+
+.dashboard-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.25rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #eaf0f2;
+    background: #fff;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+    color: var(--resilock-navy);
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.card-heading i {
+    color: var(--resilock-cyan);
+}
+
+.card-helper {
+    margin-top: .2rem;
+    color: var(--resilock-muted);
+    font-size: .68rem;
+}
+
+.dashboard-card-body {
+    padding: 1.25rem;
+}
+
+.chart-wrap {
+    position: relative;
+    min-height: 260px;
+}
+
+/* ============================================================================
+   BOUTONS
+   ============================================================================ */
+.btn-resilock,
+.btn-resilock-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    min-height: 2.2rem;
+    padding: .48rem .78rem;
+    border-radius: .65rem;
+    font-size: .72rem;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.btn-resilock {
+    border: 1px solid var(--resilock-cyan);
+    background: var(--resilock-cyan);
+    color: #fff;
+}
+
+.btn-resilock:hover {
+    border-color: var(--resilock-cyan-dark);
+    background: var(--resilock-cyan-dark);
+    color: #fff;
+}
+
+.btn-resilock-outline {
+    border: 1px solid var(--resilock-border);
+    background: #fff;
+    color: var(--resilock-navy);
+}
+
+.btn-resilock-outline:hover {
+    border-color: var(--resilock-cyan);
+    background: var(--resilock-cyan-soft);
+    color: var(--resilock-cyan-dark);
+}
+
+/* ============================================================================
+   BADGES
+   ============================================================================ */
+.resilock-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: .35rem .65rem;
+    border: 1px solid #cce9ef;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--resilock-cyan-dark);
+    font-size: .68rem;
+    font-weight: 700;
+}
+
+.risk-count {
+    padding: .28rem .55rem;
+    border-radius: 999px;
+    background: var(--resilock-cyan-soft);
+    color: var(--resilock-cyan-dark);
+    font-size: .65rem;
+    font-weight: 700;
+}
+
+/* ============================================================================
+   PROFILE BANNER
+   ============================================================================ */
+.profile-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid #cce9ef;
+    border-radius: 1rem;
+    background: linear-gradient(105deg, #edf9fb 0%, #f8fcfd 100%);
+}
+
+.profile-icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: .8rem;
+    background: var(--resilock-cyan);
+    color: #fff;
+}
+
+.profile-label {
+    margin-bottom: .15rem;
+    color: var(--resilock-muted);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.profile-name {
+    color: var(--resilock-navy);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+/* ============================================================================
+   FILTRES
+   ============================================================================ */
+.filters-panel {
+    margin-bottom: 1.15rem;
+    padding: 1rem;
+    border: 1px solid #e6edef;
+    border-radius: .85rem;
+    background: #f8fafb;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--resilock-muted);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.filters-panel .form-control,
+.filters-panel .form-select,
+.form-control,
+.form-select {
+    min-height: 2.35rem;
+    border-color: var(--resilock-border);
+    border-radius: .65rem;
+    background-color: #fff;
+    color: var(--resilock-text);
+    font-size: .75rem;
+    box-shadow: none;
+}
+
+.filters-panel .form-control:focus,
+.filters-panel .form-select:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--resilock-cyan);
+    box-shadow: 0 0 0 .2rem rgba(42, 168, 193, .12);
+}
+
+/* ============================================================================
+   TABLEAUX
+   ============================================================================ */
+.table {
+    color: var(--resilock-text);
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.table thead th,
+#risks-table thead th,
+#audit-table thead th {
+    padding: .8rem .85rem;
+    border-bottom: 1px solid var(--resilock-border);
+    background: #f8fafb;
+    color: var(--resilock-muted);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.table tbody td,
+#risks-table tbody td,
+#audit-table tbody td {
+    padding: .9rem .85rem;
+    border-color: #edf2f4;
+    color: #334d59;
+    font-size: .76rem;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background: #f2fafb;
+}
+
+/* ============================================================================
+   PAGINATION
+   ============================================================================ */
+.pagination .page-link {
+    border-color: var(--resilock-border);
+    color: var(--resilock-navy);
+    font-size: .7rem;
+    box-shadow: none;
+}
+
+.pagination .page-item.active .page-link {
+    border-color: var(--resilock-cyan);
+    background: var(--resilock-cyan);
+    color: #fff;
+}
+
+.pagination .page-item.disabled .page-link {
+    background: #f5f8f9;
+    color: #9aabb3;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.footer-resilock {
+    margin-top: auto;
+    padding: 1rem 0;
+    border-top: 1px solid var(--resilock-border);
+    background: var(--resilock-surface);
+    color: var(--resilock-muted);
+    font-size: .75rem;
+}
+
+/* ============================================================================
+   MODAL
+   ============================================================================ */
+.modal-content {
+    border-radius: 1rem;
+    border: 1px solid var(--resilock-border);
+}
+
+.modal-header {
+    border-bottom-color: var(--resilock-border);
+    padding: 1rem 1.25rem;
+}
+
+.modal-title {
+    color: var(--resilock-navy);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 1.25rem;
+    color: var(--resilock-text);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+@media (max-width: 767.98px) {
+    .dashboard-shell {
+        padding-top: 1rem;
+    }
+
+    .profile-banner,
+    .dashboard-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-meta,
+    .dashboard-actions {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: .45rem;
+    }
+
+    .dashboard-actions .btn-resilock,
+    .dashboard-actions .btn-resilock-outline {
+        flex: 1 1 auto;
+    }
+
+    .dashboard-card-body {
+        padding: 1rem;
+    }
+}

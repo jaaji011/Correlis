@@ -1,0 +1,224 @@
+/* --- PALETTE DE COULEURS BASÉE SUR LE LOGO --- */
+:root {
+    --correlis-navy: #0B2545;
+    --correlis-navy-dark: #061225;
+    --correlis-teal: #0097A7;
+    --correlis-teal-dark: #007A87;
+    --correlis-white: #FFFFFF;
+}
+
+/* --- STRUCTURE GLOBALE --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--correlis-navy-dark);
+    color: var(--correlis-white);
+    display: flex;
+}
+
+.split-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* --- PARTIE GAUCHE : FORMULAIRE --- */
+.login-side {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8% 10%;
+    background: linear-gradient(180deg, #0B2545 0%, #061225 100%);
+    z-index: 2;
+}
+
+.login-header {
+    margin-bottom: 40px;
+}
+
+.login-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--correlis-white);
+}
+
+.login-header p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.form-label {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Champs de saisie professionnels avec accents cyan */
+.input-group-text {
+    background: rgba(0, 151, 167, 0.1);
+    border: 1px solid rgba(0, 151, 167, 0.3);
+    border-right: none;
+    color: var(--correlis-teal);
+    border-radius: 8px 0 0 8px;
+    padding: 12px 15px;
+}
+
+.form-control {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 151, 167, 0.3);
+    border-left: none;
+    color: var(--correlis-white);
+    padding: 12px 15px;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--correlis-teal);
+    box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.25);
+    color: var(--correlis-white);
+}
+
+/* Empêcher le fond bleu clair automatique de Chrome */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-control:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--correlis-navy) inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Bouton de connexion aux couleurs du logo */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--correlis-white);
+    background: linear-gradient(135deg, var(--correlis-teal) 0%, var(--correlis-teal-dark) 100%);
+    border: none;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(0, 151, 167, 0.3);
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, var(--correlis-teal-dark) 0%, #005f6b 100%);
+    box-shadow: 0 6px 20px rgba(0, 151, 167, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-login:disabled {
+    background: #475569;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Alertes */
+.alert {
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(220, 53, 69, 0.1);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    color: #ff8a95;
+}
+
+.mfa-input {
+    font-size: 24px;
+    letter-spacing: 10px;
+    text-align: center;
+    font-weight: 600;
+    padding-left: 20px;
+}
+
+/* Liens */
+a.text-decoration-none {
+    color: var(--correlis-teal) !important;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+a.text-decoration-none:hover {
+    color: #48cae4 !important;
+    text-decoration: underline !important;
+}
+
+.text-muted {
+    color: #94a3b8 !important;
+}
+
+.btn-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+}
+.btn-link:hover {
+    color: var(--correlis-white);
+}
+
+/* --- PARTIE DROITE : LOGO --- */
+.logo-side {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #0E344F 0%, #061225 80%);
+    border-left: 1px solid rgba(0, 151, 167, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Logo flouté en arrière-plan */
+.logo-side::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background-image: url('images/resilock.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: blur(50px) opacity(0.2);
+    z-index: 0;
+}
+
+/* Logo principal net */
+.logo-side img {
+    width: 60%;
+    max-width: 400px;
+    height: auto;
+    z-index: 1;
+    filter: drop-shadow(0 0 30px rgba(0, 151, 167, 0.6));
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- RESPONSIVE (Mobile) --- */
+@media (max-width: 992px) {
+    .split-layout {
+        flex-direction: column;
+    }
+    .login-side {
+        width: 100%;
+        padding: 40px 20px;
+        min-height: 100vh;
+        justify-content: center;
+    }
+    .logo-side {
+        display: none;
+    }
+}

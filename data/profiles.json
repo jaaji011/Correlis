@@ -1,0 +1,94 @@
+{
+  "profiles": [
+    {
+      "id": "profile_default",
+      "name": "Par défaut",
+      "description": "Profil standard avec pondérations équilibrées",
+      "profile_type": "system",
+      "sector": "default",
+      "weights": {
+        "cvss_score": 0.25,
+        "exploit_score": 0.2,
+        "alert_intensity": 0.2,
+        "asset_criticality": 0.15,
+        "age_score": 0.1,
+        "match_weight": 0.1
+      },
+      "is_active": false,
+      "is_system": true,
+      "created_at": "2026-07-24T19:45:02.377577",
+      "updated_at": "2026-07-24T19:45:02.377577",
+      "created_by": null,
+      "usage_count": 236,
+      "avg_score_generated": 77.95
+    },
+    {
+      "id": "profile_finance",
+      "name": "Finance",
+      "description": "Profil pour le secteur financier - accent sur la criticité des actifs",
+      "profile_type": "system",
+      "sector": "finance",
+      "weights": {
+        "cvss_score": 0.2,
+        "exploit_score": 0.2,
+        "alert_intensity": 0.15,
+        "asset_criticality": 0.3,
+        "age_score": 0.1,
+        "match_weight": 0.05
+      },
+      "is_active": true,
+      "is_system": true,
+      "created_at": "2026-07-24T19:45:02.377577",
+      "updated_at": "2026-07-24T19:45:02.377577",
+      "created_by": null,
+      "usage_count": 852,
+      "avg_score_generated": 79.42
+    },
+    {
+      "id": "profile_industry",
+      "name": "Industrie",
+      "description": "Profil pour le secteur industriel - accent sur les alertes et exploits",
+      "profile_type": "system",
+      "sector": "industry",
+      "weights": {
+        "cvss_score": 0.2,
+        "exploit_score": 0.25,
+        "alert_intensity": 0.3,
+        "asset_criticality": 0.1,
+        "age_score": 0.1,
+        "match_weight": 0.05
+      },
+      "is_active": false,
+      "is_system": true,
+      "created_at": "2026-07-24T19:45:02.377577",
+      "updated_at": "2026-07-24T19:45:02.377577",
+      "created_by": null,
+      "usage_count": 68,
+      "avg_score_generated": 68.59
+    },
+    {
+      "id": "profile_administration",
+      "name": "Administration",
+      "description": "Profil pour l'administration publique - accent sur l'âge des vulnérabilités",
+      "profile_type": "system",
+      "sector": "administration",
+      "weights": {
+        "cvss_score": 0.2,
+        "exploit_score": 0.15,
+        "alert_intensity": 0.15,
+        "asset_criticality": 0.2,
+        "age_score": 0.25,
+        "match_weight": 0.05
+      },
+      "is_active": false,
+      "is_system": true,
+      "created_at": "2026-07-24T19:45:02.377577",
+      "updated_at": "2026-07-24T19:45:02.377577",
+      "created_by": null,
+      "usage_count": 264,
+      "avg_score_generated": 81.48
+    }
+  ],
+  "active_profile_id": "profile_finance",
+  "last_updated": "2026-10-16T15:38:40.682385"
+}

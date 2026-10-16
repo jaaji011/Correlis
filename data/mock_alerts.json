@@ -1,0 +1,267 @@
+{
+  "alerts": [
+    
+    {
+      "id": "NAD-001",
+      "timestamp": "2025-06-21T08:15:00Z",
+      "source_ip": "203.0.113.45",
+      "target_ip": "192.168.57.13",
+      "target_port": 443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Log4Shell",
+      "severity": "critical",
+      "description": "Tentative d'exploitation Log4Shell depuis Internet"
+    },
+    {
+      "id": "NAD-002",
+      "timestamp": "2025-06-21T08:25:00Z",
+      "source_ip": "203.0.113.45",
+      "target_ip": "192.168.57.13",
+      "target_port": 443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Log4Shell",
+      "severity": "critical",
+      "description": "Tentative d'exploitation Log4Shell depuis Internet"
+    },
+    {
+      "id": "NAD-003",
+      "timestamp": "2025-06-21T08:35:00Z",
+      "source_ip": "203.0.113.46",
+      "target_ip": "192.168.57.13",
+      "target_port": 443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Log4Shell",
+      "severity": "critical",
+      "description": "Tentative d'exploitation Log4Shell depuis Internet"
+    },
+    {
+      "id": "NAD-004",
+      "timestamp": "2025-06-21T08:45:00Z",
+      "source_ip": "203.0.113.47",
+      "target_ip": "192.168.57.13",
+      "target_port": 443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Log4Shell",
+      "severity": "critical",
+      "description": "Tentative d'exploitation Log4Shell depuis Internet"
+    },
+    {
+      "id": "NAD-005",
+      "timestamp": "2025-06-21T09:00:00Z",
+      "source_ip": "203.0.113.48",
+      "target_ip": "192.168.57.13",
+      "target_port": 443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Log4Shell",
+      "severity": "critical",
+      "description": "Tentative d'exploitation Log4Shell depuis Internet"
+    },
+
+   
+    {
+      "id": "NAD-006",
+      "timestamp": "2025-06-21T09:15:00Z",
+      "source_ip": "192.168.57.200",
+      "target_ip": "192.168.57.10",
+      "target_port": 445,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT SMB EternalBlue",
+      "severity": "high",
+      "description": "Tentative EternalBlue depuis un poste interne compromis"
+    },
+    {
+      "id": "NAD-007",
+      "timestamp": "2025-06-21T09:25:00Z",
+      "source_ip": "192.168.57.200",
+      "target_ip": "192.168.57.10",
+      "target_port": 445,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT SMB EternalBlue",
+      "severity": "high",
+      "description": "Tentative EternalBlue depuis un poste interne compromis"
+    },
+
+    
+    {
+      "id": "NAD-008",
+      "timestamp": "2025-06-21T10:00:00Z",
+      "source_ip": "203.0.113.60",
+      "target_ip": "192.168.57.12",
+      "target_port": 3389,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT RDP BlueKeep",
+      "severity": "critical",
+      "description": "Tentative BlueKeep sur RDP exposé"
+    },
+
+    
+    {
+      "id": "NAD-009",
+      "timestamp": "2025-06-21T10:30:00Z",
+      "source_ip": "203.0.113.61",
+      "target_ip": "192.168.57.11",
+      "target_port": 8080,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT WebLogic RCE",
+      "severity": "high",
+      "description": "Tentative RCE WebLogic"
+    },
+
+   
+    {
+      "id": "NAD-010",
+      "timestamp": "2025-06-21T10:40:00Z",
+      "source_ip": "203.0.113.62",
+      "target_ip": "192.168.57.11",
+      "target_port": 8443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT F5 BIG-IP iControl REST RCE",
+      "severity": "critical",
+      "description": "Tentative RCE F5 BIG-IP"
+    },
+    {
+      "id": "NAD-011",
+      "timestamp": "2025-06-21T10:45:00Z",
+      "source_ip": "203.0.113.62",
+      "target_ip": "192.168.57.11",
+      "target_port": 8443,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT F5 BIG-IP iControl REST RCE",
+      "severity": "critical",
+      "description": "Tentative RCE F5 BIG-IP"
+    },
+
+    
+    {
+      "id": "NAD-012",
+      "timestamp": "2025-06-21T11:00:00Z",
+      "source_ip": "203.0.113.70",
+      "target_ip": "192.168.57.30",
+      "target_port": 445,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT SMB MS17-010",
+      "severity": "high",
+      "description": "Tentative d'exploitation SMB sur serveur legacy"
+    },
+
+    
+    {
+      "id": "NAD-013",
+      "timestamp": "2025-06-21T12:00:00Z",
+      "source_ip": "203.0.113.80",
+      "target_ip": "192.168.57.50",
+      "target_port": 22,
+      "protocol": "TCP",
+      "alert_type": "scan",
+      "signature": "ET SCAN SSH Brute Force",
+      "severity": "medium",
+      "description": "Brute force SSH sur serveur non inventorié"
+    },
+    {
+      "id": "NAD-014",
+      "timestamp": "2025-06-21T12:05:00Z",
+      "source_ip": "203.0.113.80",
+      "target_ip": "192.168.57.50",
+      "target_port": 22,
+      "protocol": "TCP",
+      "alert_type": "scan",
+      "signature": "ET SCAN SSH Brute Force",
+      "severity": "medium",
+      "description": "Brute force SSH sur serveur non inventorié"
+    },
+
+    
+    {
+      "id": "NAD-015",
+      "timestamp": "2025-06-21T13:00:00Z",
+      "source_ip": "10.0.0.1",
+      "target_ip": "10.0.0.2",
+      "target_port": 53,
+      "protocol": "UDP",
+      "alert_type": "policy",
+      "signature": "ET POLICY DNS Query to Suspicious Domain",
+      "severity": "low",
+      "description": "Requête DNS interne vers domaine classé suspect"
+    },
+    {
+      "id": "NAD-016",
+      "timestamp": "2025-06-21T13:05:00Z",
+      "source_ip": "10.0.0.1",
+      "target_ip": "10.0.0.2",
+      "target_port": 123,
+      "protocol": "UDP",
+      "alert_type": "policy",
+      "signature": "ET POLICY NTP Request",
+      "severity": "info",
+      "description": "Synchronisation NTP interne"
+    },
+
+    
+    {
+      "id": "NAD-017",
+      "timestamp": "2025-06-21T14:00:00Z",
+      "source_ip": "203.0.113.90",
+      "target_ip": "192.168.57.13",
+      "target_port": 80,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Apache HTTP Server Path Traversal",
+      "severity": "medium",
+      "description": "Path traversal sur serveur web (port non standard)"
+    },
+
+   
+    {
+      "id": "NAD-018",
+      "timestamp": "2025-06-21T14:30:00Z",
+      "source_ip": "203.0.113.91",
+      "target_ip": "192.168.57.11",
+      "target_port": 8080,
+      "protocol": "TCP",
+      "alert_type": "exploit_attempt",
+      "signature": "ET EXPLOIT Apache Struts OGNL",
+      "severity": "critical",
+      "description": "Tentative Struts2 RCE"
+    },
+
+   
+    {
+      "id": "NAD-019",
+      "timestamp": "2025-06-21T15:00:00Z",
+      "source_ip": "192.168.57.201",
+      "target_ip": "192.168.57.100",
+      "target_port": 80,
+      "protocol": "TCP",
+      "alert_type": "policy",
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": "low",
+      "description": "User-Agent inhabituel détecté (probable outil interne)"
+    },
+
+    
+    {
+      "id": "NAD-020",
+      "timestamp": "2025-06-21T16:00:00Z",
+      "source_ip": "192.168.57.201",
+      "target_ip": "198.51.100.42",
+      "target_port": 443,
+      "protocol": "TLS",
+      "alert_type": "malware",
+      "signature": "ET MALWARE Possible Cobalt Strike Beacon",
+      "severity": "critical",
+      "description": "Communication C2 suspecte depuis un poste interne"
+    }
+  ]
+}

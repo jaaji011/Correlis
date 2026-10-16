@@ -1,0 +1,209 @@
+{% extends "layout.html" %}
+
+{% block title %}Gestion des profils{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6">
+                <i class="fas fa-sliders-h text-primary me-2"></i>
+                Gestion des profils de risque
+            </h1>
+            <p class="text-muted">
+                Configurez les pondérations pour adapter le scoring à votre contexte métier
+            </p>
+        </div>
+    </div>
+
+    <!-- Profil actif -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Profil actif
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3">
+                            <h4 id="active-profile-name-display">Chargement...</h4>
+                            <span class="badge bg-success" id="active-profile-status">ACTIF</span>
+                            <span class="badge bg-secondary" id="active-profile-type">Système</span>
+                        </div>
+                        <div class="col-md-6">
+                            <p id="active-profile-description" class="mb-0 text-muted">...</p>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <span class="text-muted">Utilisé</span>
+                            <strong id="active-profile-usage">0</strong>
+                            <span class="text-muted">fois</span>
+                            <br>
+                            <span class="text-muted">Score moyen</span>
+                            <strong id="active-profile-avg">0.0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des profils -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fas fa-list me-2"></i>
+                        Profils disponibles
+                        <span class="badge bg-secondary ms-2" id="profile-count">0</span>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#createProfileModal">
+                            <i class="fas fa-plus"></i> Nouveau profil
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshProfilesBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="profiles-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Description</th>
+                                    <th>Type</th>
+                                    <th>Pondérations</th>
+                                    <th>Utilisations</th>
+                                    <th>Score moyen</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="profiles-body">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>
+                                        Chargement des profils...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Créer un profil -->
+<div class="modal fade" id="createProfileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-plus-circle text-primary me-2"></i>
+                    Nouveau profil personnalisé
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createProfileForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nom du profil</label>
+                        <input type="text" class="form-control" id="profile-name-input" 
+                               placeholder="Ex: Profil Finance, Profil Industrie..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="profile-description-input" rows="2" 
+                                  placeholder="Décrivez l'objectif de ce profil..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Secteur d'activité</label>
+                        <select class="form-select" id="profile-sector-input">
+                            <option value="default">Général</option>
+                            <option value="finance">Finance</option>
+                            <option value="industry">Industrie</option>
+                            <option value="administration">Administration</option>
+                            <option value="healthcare">Santé</option>
+                            <option value="education">Éducation</option>
+                            <option value="retail">Commerce</option>
+                            <option value="technology">Technologie</option>
+                        </select>
+                    </div>
+                    <hr>
+                    <h6>Pondérations (doivent totaliser 100%)</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">CVSS Score</label>
+                            <input type="number" class="form-control" id="weight-cvss" value="25" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Exploitabilité</label>
+                            <input type="number" class="form-control" id="weight-exploit" value="20" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Intensité des alertes</label>
+                            <input type="number" class="form-control" id="weight-alert" value="20" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Criticité de l'actif</label>
+                            <input type="number" class="form-control" id="weight-criticality" value="15" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Âge de la vulnérabilité</label>
+                            <input type="number" class="form-control" id="weight-age" value="10" min="0" max="100">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Qualité de correspondance</label>
+                            <input type="number" class="form-control" id="weight-match" value="10" min="0" max="100">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-muted">Total: </span>
+                        <strong id="weight-total">100</strong>
+                        <span class="text-muted">%</span>
+                        <span class="badge bg-success ms-2" id="weight-valid">✅ Valide</span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="createProfileBtn">
+                    <i class="fas fa-save"></i> Créer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Comparaison de profils -->
+<div class="modal fade" id="compareModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-balance-scale text-primary me-2"></i>
+                    Comparaison des profils
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="compare-content">
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    Chargement de la comparaison...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/detail.js"></script>
+
+<script src="/static/js/profiles.js"></script>
+
+{% endblock %}

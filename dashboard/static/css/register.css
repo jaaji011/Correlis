@@ -1,0 +1,174 @@
+/* --- PALETTE DE COULEURS BASÉE SUR LE LOGO --- */
+:root {
+    --correlis-navy: #0B2545;
+    --correlis-navy-dark: #061225;
+    --correlis-teal: #0097A7;
+    --correlis-teal-dark: #007A87;
+    --correlis-white: #FFFFFF;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0B2545 0%, #061225 100%);
+    font-family: 'Inter', sans-serif;
+    padding: 20px;
+    color: var(--correlis-white);
+    margin: 0;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Carte style Glassmorphism sombre */
+.register-card {
+    background: rgba(16, 25, 53, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 151, 167, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    padding: 40px;
+}
+
+.brand { text-align: center; margin-bottom: 30px; }
+
+.brand i {
+    font-size: 48px;
+    color: var(--correlis-teal);
+    filter: drop-shadow(0 0 15px rgba(0, 151, 167, 0.5));
+}
+
+.brand h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 10px;
+    color: var(--correlis-white);
+}
+
+.brand p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.form-label {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Champs de saisie */
+.form-control {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 151, 167, 0.3);
+    color: var(--correlis-white);
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: var(--correlis-teal);
+    box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.25);
+    color: var(--correlis-white);
+}
+
+.form-control::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+/* Autofill Chrome */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-control:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px var(--correlis-navy) inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Bouton d'envoi */
+.btn-register {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--correlis-white);
+    background: linear-gradient(135deg, var(--correlis-teal) 0%, var(--correlis-teal-dark) 100%);
+    border: none;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0, 151, 167, 0.3);
+}
+
+.btn-register:hover {
+    background: linear-gradient(135deg, var(--correlis-teal-dark) 0%, #005f6b 100%);
+    box-shadow: 0 6px 20px rgba(0, 151, 167, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-register:disabled {
+    background: #475569;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Alertes */
+.alert {
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.4);
+    color: #ff8a95;
+}
+
+.password-hint {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Séparateur */
+hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+/* Liens */
+a.text-decoration-none {
+    color: var(--correlis-teal) !important;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+a.text-decoration-none:hover {
+    color: #48cae4 !important;
+    text-decoration: underline !important;
+}
+
+/* Message de succès */
+.success-message { text-align: center; padding: 20px; }
+
+.success-message i {
+    font-size: 64px;
+    color: #20c997;
+    filter: drop-shadow(0 0 15px rgba(32, 201, 151, 0.4));
+}
+
+.success-message h3 { color: var(--correlis-white); }
+
+.success-message .text-muted { color: #94a3b8 !important; }
+
+.success-message .btn-primary {
+    background: linear-gradient(135deg, var(--correlis-teal) 0%, var(--correlis-teal-dark) 100%);
+    border: none;
+}
+
+.success-message .btn-primary:hover {
+    background: linear-gradient(135deg, var(--correlis-teal-dark) 0%, #005f6b 100%);
+}

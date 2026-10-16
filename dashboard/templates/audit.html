@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}Audit des décisions{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-6">
+                <i class="fas fa-history text-primary me-2"></i>
+                Journal d'audit
+            </h1>
+            <p class="text-muted">
+                Traçabilité des décisions de scoring et feedbacks associés
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <div>
+                        <i class="fas fa-list me-2"></i>
+                        Décisions enregistrées
+                        <span class="badge bg-secondary ms-2" id="audit-count">0</span>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshAuditBtn">
+                            <i class="fas fa-sync-alt"></i> Actualiser
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary" id="exportAuditBtn">
+                            <i class="fas fa-download"></i> Exporter CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+
+                    <!-- 🔍 Barre de recherche et filtres -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="audit-search"
+                                       placeholder="Rechercher (IP, port, justification, profil...)">
+                                <button class="btn btn-outline-secondary" type="button"
+                                        id="audit-search-clear" title="Effacer les filtres">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" id="audit-filter-level">
+                                <option value="">Tous les niveaux</option>
+                                <option value="critique">🔴 Critique</option>
+                                <option value="eleve">🟠 Élevé</option>
+                                <option value="moyen">🟡 Moyen</option>
+                                <option value="faible">🟢 Faible</option>
+                                <option value="tres_faible">⚪ Très faible</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" id="audit-filter-profile">
+                                <option value="">Tous les profils</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" class="form-control form-control-sm" id="audit-filter-ip"
+                                   placeholder="IP cible">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select form-select-sm" id="audit-filter-feedback">
+                                <option value="">Feedback : tous</option>
+                                <option value="with">Avec feedback</option>
+                                <option value="without">Sans feedback</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Compteur de résultats -->
+                    <div class="mb-2 small text-muted" id="audit-result-count"></div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm" id="audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Profil</th>
+                                    <th>Cible</th>
+                                    <th>Score</th>
+                                    <th>Niveau</th>
+                                    <th>Justification</th>
+                                    <th>Feedbacks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-body">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="fas fa-spinner fa-spin me-2"></i>
+                                        Chargement de l'audit...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal : Voir les feedbacks -->
+<div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-comments text-primary me-2"></i>
+                    Feedbacks
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body" id="feedback-modal-body">
+                <div class="text-center text-muted py-3">
+                    <i class="fas fa-spinner fa-spin me-2"></i>
+                    Chargement...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/audit.js"></script>
+{% endblock %}
+

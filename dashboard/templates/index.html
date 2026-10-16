@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% block title %}Vue d'ensemble{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <div class="page-eyebrow">Centre de commandement</div>
+        <h1>Vue d'ensemble des risques</h1>
+        <p class="page-subtitle">Corrélation continue des signaux de sécurité de votre organisation.</p>
+    </div>
+    <div class="page-header-right">
+        <span class="refresh-indicator">Actualisé à l'instant</span>
+    </div>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid" id="summary-cards">
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <div class="kpi-icon bg-teal"><i class="fas fa-shield-alt"></i></div>
+        </div>
+        <div class="kpi-label">Total des risques</div>
+        <div class="kpi-value"><span id="total-risks">--</span></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <div class="kpi-icon bg-red"><i class="fas fa-exclamation-triangle"></i></div>
+        </div>
+        <div class="kpi-label">Risques critiques</div>
+        <div class="kpi-value"><span id="critical-risks">--</span><small>actifs</small></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <div class="kpi-icon bg-amber"><i class="fas fa-fire"></i></div>
+        </div>
+        <div class="kpi-label">Risques élevés</div>
+        <div class="kpi-value"><span id="high-risks">--</span></div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-header">
+            <div class="kpi-icon bg-blue"><i class="fas fa-bug"></i></div>
+        </div>
+        <div class="kpi-label">CVEs uniques</div>
+        <div class="kpi-value"><span id="total-cves">--</span></div>
+    </div>
+</div>
+
+<div class="content-grid">
+    <!-- Colonne principale -->
+    <div class="column-main">
+        <!-- File de priorisation -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3>File de priorisation</h3>
+                <span class="badge bg-info" id="risk-count">0</span>
+            </div>
+            <div id="risks-body" class="risk-list">
+                <div class="text-center text-muted py-5">
+                    <i class="fas fa-spinner fa-spin me-2"></i> Chargement...
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="panel">
+            <div class="panel-header">
+                <h3>Filtres</h3>
+                <div class="d-flex gap-2">
+                    <button class="btn-resilock-outline" id="refreshBtn" type="button">
+                        <i class="fas fa-sync-alt"></i> Actualiser
+                    </button>
+                    <button class="btn-resilock-outline" id="exportBtn" type="button">
+                        <i class="fas fa-download"></i> CSV
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row g-2">
+                    <div class="col-md-2">
+                        <select class="form-select form-select-sm" id="filter-level">
+                            <option value="">Tous les niveaux</option>
+                            <option value="critique">🔴 Critique</option>
+                            <option value="eleve">🟠 Élevé</option>
+                            <option value="moyen">🟡 Moyen</option>
+                            <option value="faible">🟢 Faible</option>
+                            <option value="tres_faible">⚪ Très faible</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control form-control-sm" id="filter-ip" placeholder="IP...">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control form-control-sm" id="filter-service" placeholder="Service...">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control form-control-sm" id="filter-min-score" placeholder="Score min">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control form-control-sm" id="filter-max-score" placeholder="Score max">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-select-sm" id="filter-profile">
+                            <option value="">Tous les profils</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphiques -->
+        <div class="row g-3">
+            <div class="col-lg-7">
+                <div class="panel">
+                    <div class="panel-header"><h3>Répartition par niveau</h3></div>
+                    <div class="panel-body">
+                        <canvas id="levelChart" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="panel">
+                    <div class="panel-header"><h3>Par service</h3></div>
+                    <div class="panel-body">
+                        <canvas id="serviceChart" height="120"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="panel">
+            <div class="panel-body d-flex justify-content-between align-items-center">
+                <span class="small text-muted" id="pagination-info">Affichage 0 sur 0</span>
+                <ul class="pagination pagination-sm mb-0" id="pagination-controls"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Colonne latérale -->
+    <aside class="column-side">
+        <!-- Profil actif -->
+        <div class="panel panel-dark">
+            <div class="panel-body">
+                <div class="panel-eyebrow">Profil actif</div>
+                <h3 id="dashboard-active-profile" style="font-size:1.15rem;margin:.3rem 0 .6rem;">—</h3>
+                <div class="d-flex gap-2 mt-3">
+                    <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;" id="dashboard-profile-usage">—</span>
+                    <span class="badge" style="background:rgba(255,255,255,.15);color:#fff;" id="dashboard-profile-avg">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyse corrélée -->
+        <div class="panel">
+            <div class="panel-header"><h3>Analyse corrélée</h3></div>
+            <div class="panel-body">
+                <p class="muted small mb-0">
+                    Sélectionnez un risque dans la file de priorisation pour voir l'analyse détaillée.
+                </p>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof loadDashboard === 'function') {
+        loadDashboard();
+        setInterval(loadDashboard, 30000);
+    }
+    if (typeof setupEventListeners === 'function') setupEventListeners();
+});
+</script>
+{% endblock %}

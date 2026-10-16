@@ -1,0 +1,197 @@
+{
+  "vulnerabilities": [
+    
+    {
+      "Host": "192.168.57.13",
+      "Host.Fqdn": "srv-web-01.corp.local",
+      "Host.@Vulners.Name": "Log4Shell (Apache Log4j RCE)",
+      "Host.@Vulners.CVEs": ["CVE-2021-44228"],
+      "Host.@Vulners.Score": 10.0,
+      "Host.@Vulners.CVSSv3.Score": 10.0,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-20T10:00:00",
+      "Host.@Vulners.Solution": "Mettre à jour Log4j vers 2.17.1 minimum"
+    },
+    {
+      "Host": "192.168.57.10",
+      "Host.Fqdn": "srv-file-01.corp.local",
+      "Host.@Vulners.Name": "EternalBlue (MS17-010)",
+      "Host.@Vulners.CVEs": ["CVE-2017-0144"],
+      "Host.@Vulners.Score": 9.3,
+      "Host.@Vulners.CVSSv3.Score": 9.3,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-18T09:00:00",
+      "Host.@Vulners.Solution": "Appliquer le patch MS17-010"
+    },
+    {
+      "Host": "192.168.57.11",
+      "Host.Fqdn": "srv-app-01.corp.local",
+      "Host.@Vulners.Name": "Apache Struts2 RCE",
+      "Host.@Vulners.CVEs": ["CVE-2017-5638"],
+      "Host.@Vulners.Score": 10.0,
+      "Host.@Vulners.CVSSv3.Score": 10.0,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-19T14:00:00",
+      "Host.@Vulners.Solution": "Mettre à jour Struts vers 2.5.13+"
+    },
+    {
+      "Host": "192.168.57.11",
+      "Host.Fqdn": "srv-app-01.corp.local",
+      "Host.@Vulners.Name": "Oracle WebLogic RCE",
+      "Host.@Vulners.CVEs": ["CVE-2020-14882"],
+      "Host.@Vulners.Score": 9.8,
+      "Host.@Vulners.CVSSv3.Score": 9.8,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": false,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-19T15:30:00",
+      "Host.@Vulners.Solution": "Appliquer le patch Oracle CPU Oct 2020"
+    },
+    {
+      "Host": "192.168.57.11",
+      "Host.Fqdn": "srv-app-01.corp.local",
+      "Host.@Vulners.Name": "F5 BIG-IP iControl REST RCE",
+      "Host.@Vulners.CVEs": ["CVE-2022-1388"],
+      "Host.@Vulners.Score": 9.8,
+      "Host.@Vulners.CVSSv3.Score": 9.8,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-17T16:00:00",
+      "Host.@Vulners.Solution": "Mettre à jour BIG-IP vers 16.1.2.2+"
+    },
+
+    {
+      "Host": "192.168.57.12",
+      "Host.Fqdn": "srv-rdp-01.corp.local",
+      "Host.@Vulners.Name": "BlueKeep (RDP RCE)",
+      "Host.@Vulners.CVEs": ["CVE-2019-0708"],
+      "Host.@Vulners.Score": 9.8,
+      "Host.@Vulners.CVSSv3.Score": 9.8,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "Fixed",
+      "Host.@Vulners.DetectionDate": "2025-06-15T11:00:00",
+      "Host.@Vulners.Solution": "Déjà patché le 2025-06-20 (KB4499175 appliqué)"
+    },
+
+    
+    {
+      "Host": "192.168.57.30",
+      "Host.Fqdn": "srv-legacy-01.corp.local",
+      "Host.@Vulners.Name": "SMBGhost (SMBv3 RCE)",
+      "Host.@Vulners.CVEs": ["CVE-2020-0796"],
+      "Host.@Vulners.Score": 10.0,
+      "Host.@Vulners.CVSSv3.Score": 10.0,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "InProgress",
+      "Host.@Vulners.DetectionDate": "2022-03-15T08:00:00",
+      "Host.@Vulners.Solution": "Appliquer KB4551762 et redémarrer"
+    },
+    {
+      "Host": "192.168.57.30",
+      "Host.Fqdn": "srv-legacy-01.corp.local",
+      "Host.@Vulners.Name": "SMBv1 activé",
+      "Host.@Vulners.CVEs": ["CVE-2017-0144"],
+      "Host.@Vulners.Score": 9.3,
+      "Host.@Vulners.CVSSv3.Score": 9.3,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2022-03-15T08:00:00",
+      "Host.@Vulners.Solution": "Désactiver SMBv1 via GPO"
+    },
+
+    {
+      "Host": "192.168.57.15",
+      "Host.Fqdn": "srv-bdd-01.corp.local",
+      "Host.@Vulners.Name": "CVE critique sans PoC public",
+      "Host.@Vulners.CVEs": ["CVE-2023-99999"],
+      "Host.@Vulners.Score": 9.5,
+      "Host.@Vulners.CVSSv3.Score": 9.5,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": false,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-21T07:00:00",
+      "Host.@Vulners.Solution": "Appliquer le correctif éditeur"
+    },
+
+   
+    {
+      "Host": "192.168.57.16",
+      "Host.Fqdn": "srv-test-01.corp.local",
+      "Host.@Vulners.Name": "Vuln moyenne avec exploit public",
+      "Host.@Vulners.CVEs": ["CVE-2023-88888"],
+      "Host.@Vulners.Score": 6.5,
+      "Host.@Vulners.CVSSv3.Score": 6.5,
+      "Host.@Vulners.SeverityRating": "Medium",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-21T06:00:00",
+      "Host.@Vulners.Solution": "Appliquer le patch"
+    },
+
+   
+    {
+      "Host": "192.168.57.20",
+      "Host.Fqdn": "srv-db-01.corp.local",
+      "Host.@Vulners.Name": "PostgreSQL CVE-2023-5868",
+      "Host.@Vulners.CVEs": ["CVE-2023-5868"],
+      "Host.@Vulners.Score": 6.5,
+      "Host.@Vulners.CVSSv3.Score": 6.5,
+      "Host.@Vulners.SeverityRating": "Medium",
+      "Host.@Vulners.Exploitable": false,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "InProgress",
+      "Host.@Vulners.DetectionDate": "2025-05-10T10:00:00",
+      "Host.@Vulners.Solution": "Mettre à jour PostgreSQL 14.10+"
+    },
+    {
+      "Host": "192.168.57.21",
+      "Host.Fqdn": "srv-print-01.corp.local",
+      "Host.@Vulners.Name": "TLS 1.0 activé",
+      "Host.@Vulners.CVEs": [],
+      "Host.@Vulners.Score": 4.8,
+      "Host.@Vulners.CVSSv3.Score": 4.8,
+      "Host.@Vulners.SeverityRating": "Medium",
+      "Host.@Vulners.Exploitable": false,
+      "Host.@Vulners.HasFix": false,
+      "Host.@Vulners.Status": "InProgress",
+      "Host.@Vulners.DetectionDate": "2025-06-08T09:00:00",
+      "Host.@Vulners.Solution": "Désactiver TLS 1.0"
+    },
+
+    
+    {
+      "Host": "192.168.57.13",
+      "Host.Fqdn": "srv-web-01.corp.local",
+      "Host.@Vulners.Name": "Log4Shell (Apache Log4j RCE)",
+      "Host.@Vulners.CVEs": ["CVE-2021-44228"],
+      "Host.@Vulners.Score": 10.0,
+      "Host.@Vulners.CVSSv3.Score": 10.0,
+      "Host.@Vulners.SeverityRating": "Critical",
+      "Host.@Vulners.Exploitable": true,
+      "Host.@Vulners.HasFix": true,
+      "Host.@Vulners.Status": "New",
+      "Host.@Vulners.DetectionDate": "2025-06-20T10:00:00",
+      "Host.@Vulners.Solution": "Mettre à jour Log4j vers 2.17.1 minimum"
+    }
+  ]
+}

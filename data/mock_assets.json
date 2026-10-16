@@ -1,0 +1,16 @@
+{
+  "assets": [
+    { "ip": "192.168.57.10", "name": "srv-file-01",   "type": "file_server",  "criticality": 80,  "owner": "IT",        "department": "Infra",      "tags": ["interne", "windows"] },
+    { "ip": "192.168.57.11", "name": "srv-app-01",    "type": "app_server",   "criticality": 85,  "owner": "AppTeam",   "department": "Prod",       "tags": ["interne", "linux", "java"] },
+    { "ip": "192.168.57.12", "name": "srv-rdp-01",    "type": "rdp_gateway",  "criticality": 70,  "owner": "IT",        "department": "Infra",      "tags": ["interne", "windows"] },
+    { "ip": "192.168.57.13", "name": "srv-web-01",    "type": "web_server",   "criticality": 90,  "owner": "WebTeam",   "department": "Prod",       "tags": ["dmz", "linux", "expose"] },
+    { "ip": "192.168.57.14", "name": "srv-db-01",     "type": "database",     "criticality": 95,  "owner": "DBTeam",    "department": "Prod",       "tags": ["interne", "postgres"] },
+    { "ip": "192.168.57.15", "name": "srv-bdd-01",    "type": "database",     "criticality": 60,  "owner": "DBTeam",    "department": "Preprod",    "tags": ["interne"] },
+    { "ip": "192.168.57.16", "name": "srv-test-01",   "type": "test_server",  "criticality": 40,  "owner": "QA",        "department": "Test",       "tags": ["interne", "non-critique"] },
+    { "ip": "192.168.57.20", "name": "srv-db-02",     "type": "database",     "criticality": 70,  "owner": "DBTeam",    "department": "Prod",       "tags": ["interne"] },
+    { "ip": "192.168.57.21", "name": "srv-print-01",  "type": "print_server", "criticality": 30,  "owner": "IT",        "department": "Infra",      "tags": ["interne", "non-critique"] },
+    { "ip": "192.168.57.30", "name": "srv-legacy-01", "type": "legacy",       "criticality": 45,  "owner": "IT",        "department": "Legacy",     "tags": ["interne", "obsolète"] },
+    { "ip": "192.168.57.50", "name": "unknown-host",  "type": "unknown",      "criticality": 20,  "owner": "N/A",       "department": "N/A",        "tags": ["non-inventorié"] },
+    { "ip": "192.168.57.100","name": "srv-dev-01",    "type": "dev_server",   "criticality": 35,  "owner": "DevTeam",   "department": "Dev",        "tags": ["interne", "dev"] }
+  ]
+}
