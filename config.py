@@ -33,7 +33,7 @@ MOCK_PROFILES_FILE = os.getenv('MOCK_PROFILES_FILE', 'data/profiles.json')
 # ============================================================================
 DATABASE_URL = os.getenv(
     'DATABASE_URL',
-    'postgresql://correlis:password@localhost:5432/correlis'
+    'postgresql://correlis@localhost:5432/correlis'
 )
 
 
@@ -71,23 +71,33 @@ LOCKOUT_DURATION_MINUTES = 15
 # ============================================================================
 # PT NAD - API REST
 # ============================================================================
-NAD_API_URL    = os.getenv('NAD_API_URL', 'https://212.147.229.193')
-NAD_USERNAME   = os.getenv('NAD_USERNAME', 'administrator')
-NAD_PASSWORD   = os.getenv('NAD_PASSWORD', 'Administr@t0r')
+# ⚠️ Aucun identifiant par défaut : à renseigner dans le fichier .env.
+#    Si l'URL est vide, l'application retombe sur les données MOCK.
+NAD_API_URL    = os.getenv('NAD_API_URL', '')
+NAD_USERNAME   = os.getenv('NAD_USERNAME', '')
+NAD_PASSWORD   = os.getenv('NAD_PASSWORD', '')
 NAD_VERIFY_SSL = os.getenv('NAD_VERIFY_SSL', 'false').lower() == 'true'
 
 
 # ============================================================================
 # MaxPatrol VM / MP10 - API REST OAuth 2.0
 # ============================================================================
-VM_API_URL       = os.getenv('VM_API_URL', 'https://94.237.86.145:3334')
-VM_USERNAME      = os.getenv('VM_USERNAME', 'administrator')
-VM_PASSWORD      = os.getenv('VM_PASSWORD', 'Rep@sser123')
-VM_CLIENT_SECRET = os.getenv(
-    'VM_CLIENT_SECRET',
-    '65a3bf97-b502-4787-9214-dc4f5609c69e'
-)
+VM_API_URL       = os.getenv('VM_API_URL', '')
+VM_USERNAME      = os.getenv('VM_USERNAME', '')
+VM_PASSWORD      = os.getenv('VM_PASSWORD', '')
+VM_CLIENT_SECRET = os.getenv('VM_CLIENT_SECRET', '')
 VM_VERIFY_SSL = os.getenv('VM_VERIFY_SSL', 'false').lower() == 'true'
+
+
+# ============================================================================
+# CORS : origines autorisées (séparées par des virgules)
+# ============================================================================
+# Exemple : CORS_ORIGINS=https://correlis.exemple.com,http://localhost:8000
+CORS_ORIGINS = [
+    o.strip()
+    for o in os.getenv('CORS_ORIGINS', 'http://localhost:8000,http://127.0.0.1:8000').split(',')
+    if o.strip()
+]
 
 
 # ============================================================================
