@@ -37,3 +37,6 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# QR codes MFA générés par scripts/setup_mfa.py (contiennent un secret)
+mfa_qr_*.html

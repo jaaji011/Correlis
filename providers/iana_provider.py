@@ -17,8 +17,11 @@ class IANAProvider:
 
     
     
-    def __init__(self, csv_path: str = "C:/Users/Dieu Merci/Desktop/stage_resilock/Base_IANA/iana_ports.csv"):
-        self.csv_path = Path(csv_path)
+    # Fichier fourni avec le projet : <racine du projet>/data/iana_ports.csv
+    DEFAULT_CSV = Path(__file__).resolve().parent.parent / "data" / "iana_ports.csv"
+
+    def __init__(self, csv_path: Optional[str] = None):
+        self.csv_path = Path(csv_path) if csv_path else self.DEFAULT_CSV
         self.port_to_services = {}
         self.service_to_ports = {}
         self._load_data()
@@ -43,20 +46,22 @@ class IANAProvider:
                     if not port or not service:
                         continue
                     
-                    if '/' in port:
-                        port_num = port.split('/')[0]
-                        if port_num.isdigit():
-                            port_int = int(port_num)
-                            
-                            if port_int not in self.port_to_services:
-                                self.port_to_services[port_int] = []
-                            if service not in self.port_to_services[port_int]:
-                                self.port_to_services[port_int].append(service)
-                            
-                            if service not in self.service_to_ports:
-                                self.service_to_ports[service] = []
-                            if port_int not in self.service_to_ports[service]:
-                                self.service_to_ports[service].append(port_int)
+                    # Deux formats acceptés : "80/tcp" ou "80" (fichier IANA officiel,
+                    # où le protocole est dans la colonne suivante). Les plages
+                    # ("1000-1010") sont ignorées.
+                    port_num = port.split('/')[0]
+                    if port_num.isdigit():
+                        port_int = int(port_num)
+
+                        if port_int not in self.port_to_services:
+                            self.port_to_services[port_int] = []
+                        if service not in self.port_to_services[port_int]:
+                            self.port_to_services[port_int].append(service)
+
+                        if service not in self.service_to_ports:
+                            self.service_to_ports[service] = []
+                        if port_int not in self.service_to_ports[service]:
+                            self.service_to_ports[service].append(port_int)
             
             logger.info(f"✅ {len(self.port_to_services)} ports chargés depuis IANA")
             

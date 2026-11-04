@@ -19,7 +19,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 
-from config import USE_MOCK_DATA
+from config import USE_MOCK_DATA, CORS_ORIGINS
 from providers import create_nad_provider, create_vm_provider, create_asset_provider
 from engine.risk_engine import RiskEngine
 from engine.profile_manager import ProfileManager
@@ -151,7 +151,7 @@ app.add_middleware(AuthRedirectMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
